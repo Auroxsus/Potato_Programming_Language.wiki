@@ -1,3 +1,5 @@
+The algorithmic design of a scanner is determined, in large part, by the grammar of the language being recognized.
+
 ### GetNextToken()
 **_GetNextToken()_ is the POTATO scanner.** Each call to _GetNextToken()_ first finds the next lexeme using a top-to-bottom, left-to-right, character-by-character “read” of the source file, then updates the array tokens[] with the next token’s attributes. 
 
