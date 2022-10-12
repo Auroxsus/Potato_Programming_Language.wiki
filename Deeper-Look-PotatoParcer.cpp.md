@@ -9,4 +9,10 @@ The violate-on-pain-of-death rule for designing recursive-decent parser logic is
 > 
 On exit, every parsing function must always ensure tokens[0] (the “next token”) contains the first token to be considered by the next call to a parsing function.
 
+As an example of “obedience” to the preceding rule, consider the POTATO parsing function ParsePRINTStatement() that “recognizes” the POTATO 
+***SIMPLIFIED*** PRINT statement syntax repeated below for your convenience
 
+`
+<print statement>      	::= outpotato (( <string> | <expression> | \n | \t )) { , {( <string> | <expression> | \n | \t )) }* .
+`
+The POTATO grammar rule for _<print statement>_ requires at the end of every print statement a period '.' token. This is true for almost **every** POTATO executable statement.
