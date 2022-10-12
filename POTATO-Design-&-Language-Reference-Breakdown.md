@@ -1,3 +1,5 @@
+**_FOR THE MORE RECENT CHANGES MADE TO THE SYNTAX CHECK OUT THE BNF SYNTAX FILE_**
+---
 POTATO programming language is a free-format language, a case-neutral programming language, and uses the ASCII character set.
 
 Normal statements are not terminated by a period BUT functional statements are terminated by the reserve word cookedpotato.
