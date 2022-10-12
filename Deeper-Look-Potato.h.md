@@ -8,4 +8,4 @@ POTATO source files, like all **free-form** programming language source files, a
 
 A POTATO source file **_must_** be named using an extension _.p_. Every source line is terminated with an actual **end-of-line** character. The source file is terminated with _EOPC_, the **end-of-program pseudo-character**. The READER class provides one-character-at-a-time, top-to-bottom, left-to-right traversal of the characters contained in the source file.
 
-The characters returned include pseudo-characters to indicate both end-of-lines (EOLC) and end-of-program (EOPC). The READER class also provides multiple-character **look-ahead** (when required) to aid the **scanning** and **lexical analysis** functions.
+The characters returned include pseudo-characters to indicate both end-of-lines (EOLC) and end-of-program (EOPC) characters. The READER class also provides multiple-character **look-ahead** (when required) to aid the **scanning** and **lexical analysis** functions.
