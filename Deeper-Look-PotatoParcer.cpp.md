@@ -6,8 +6,8 @@ To facilitate correct parsing decisions, most parsing functions make one or more
 
 ### Parsing Functions
 The violate-on-pain-of-death rule for designing recursive-decent parser logic is:
-> 
-On exit, every parsing function must always ensure tokens[0] (the “next token”) contains the first token to be considered by the next call to a parsing function.
+
+* On exit, every parsing function must always ensure tokens[0] (the “next token”) contains the first token to be considered by the next call to a parsing function.
 
 As an example of “obedience” to the preceding rule, consider the POTATO parsing function ParsePRINTStatement() that “recognizes” the POTATO 
 ***SIMPLIFIED*** PRINT statement syntax repeated below for your convenience
