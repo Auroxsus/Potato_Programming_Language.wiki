@@ -17,3 +17,7 @@ As an example of “obedience” to the preceding rule, consider the POTATO pars
 `
 
 The POTATO grammar rule for _<print statement>_ requires at the end of every print statement a period '.' token. This is true for almost **every** POTATO executable statement.
+
+### ProcessCompilerError()
+`// Use "panic mode" error recovery technique: report error message and terminate compilation! `
+changes the PotatoParcer.cpp flow-of-control. It guarantees our program will never fall into a loop and easy to use. However, this technique may lead to a semantic error or runtime error in further stages.
