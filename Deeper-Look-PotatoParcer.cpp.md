@@ -15,4 +15,5 @@ As an example of “obedience” to the preceding rule, consider the POTATO pars
 `
 <print statement>      	::= outpotato (( <string> | <expression> | \n | \t )) { , {( <string> | <expression> | \n | \t )) }* .
 `
+
 The POTATO grammar rule for _<print statement>_ requires at the end of every print statement a period '.' token. This is true for almost **every** POTATO executable statement.
