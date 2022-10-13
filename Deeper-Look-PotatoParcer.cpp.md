@@ -21,3 +21,20 @@ The POTATO grammar rule for _<print statement>_ requires at the end of every pri
 ### ProcessCompilerError()
 `// Use "panic mode" error recovery technique: report error message and terminate compilation! `
 changes the PotatoParcer.cpp flow-of-control. It guarantees our program will never fall into a loop and easy to use. However, this technique may lead to a semantic error or runtime error in further stages.
+
+When a syntax error is diagnosed during parsing of a POTATO program, the error is reported, then the parser always terminates. The 
+recursive descent parsing algorithm that _PotatoParser.cpp_ uses can’t just “discard” the tokens remaining in the flawed statement and then resume the parse with first token in the next statement because????
+
+### TOKENTABLERECORD
+The 12 in the definition of the _description[]_ array field in the following _const_-ant _TOKENTABLERECORD struct_-ure is the 
+upper-bound of the length of the strings used to initialize each _description[]_ array.
+
+NOTE: When we implement the "_END-OF-PROGRAM-MODULE_", 12 will change to 21.
+
+`
+struct TOKENTABLERECORD
+{
+   TOKENTYPE type;
+   char description[12+1];
+   bool isReservedWord;
+};`
