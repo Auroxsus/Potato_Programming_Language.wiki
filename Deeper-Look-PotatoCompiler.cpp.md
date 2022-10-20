@@ -1,4 +1,4 @@
-###Introduction
+### Introduction
 Each addition to POTATO requires:
 1. NEW scanning logic because new tokens are added
 2. NEW parsing logic because new rules are added and/or existing rules are changed
