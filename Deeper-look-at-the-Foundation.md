@@ -24,6 +24,9 @@ _PotatoParcer.cpp_ is a predicative parser; a recursive-decent parser that does 
 
 > The non-terminal that the POTATO parse is designed to recognize is the POTATO **goal symbol** `<POTATOProgram>` which is the **root* of every POTATO **parse tree.** Every other terminal and non-terminal subsequently recognized by the parser derives, either directly or indirectly, from the POTATO goal symbol.
 
+To facilitate correct parsing decisions, most parsing functions make one or more references to `GetNextToken()` to scan the next token because it is convenient to be able to "look ahead"
+
+
 ### FILE DESCRIPTIONS
 **PotatoReader.exe** is a version of the "driver" program file as a combination of PotatoReader.cpp + Potato.h. It's a single-pass compiler (language translator) that reads source code line-by-line from a source file and processes a .list file. 
 
