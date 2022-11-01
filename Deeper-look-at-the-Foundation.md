@@ -26,8 +26,28 @@ _PotatoParcer.cpp_ is a predicative parser; a recursive-decent parser that does 
 
 To facilitate correct parsing decisions, most parsing functions make one or more references to `GetNextToken()` to scan the next token because it is convenient to be able to "look ahead"
 
+The violate-on-pain-of-death rule for designing recursive-decent parser logic is:
 
-### FILE DESCRIPTIONS
+> On exit, every parsing function must always ensure tokens[0] (the “next token”) contains the first token to be considered by the next call to a parsing function.
+
+As an example of “obedience” to the preceding rule, consider the POTATO parsing function `ParsePRINTStatement()` that “recognizes” the POTATO 
+***SIMPLIFIED*** PRINT statement syntax repeated below for your convenience.
+
+`<print statement>      	::= outpotato (( <string> | <expression> | \n | \t )) { , {( <string> | <expression> | \n | \t )) }* .`
+
+The POTATO grammar rule for `<print statement>` requires at the end of every print statement a period '.' token. This is true for almost **every** POTATO executable statement.
+
+`ProcessCompilerError()` changes the PotatoParcer.cpp flow-of-control. It guarantees our program will never fall into a loop and easy to use. However, this technique may lead to a semantic error or runtime error in further stages.
+
+When a syntax error is diagnosed during parsing of a POTATO program, the error is reported, then the parser always terminates. The 
+recursive descent parsing algorithm that _PotatoParser.cpp_ uses can’t just “discard” the tokens remaining in the flawed statement and then resume the parse with first token in the next statement.
+
+The 12 in the definition of the `description[]` array field in the following `const`-ant `TOKENTABLERECORD` `struct`-ure is the 
+upper-bound of the length of the strings used to initialize each `description[]` array.
+
+> NOTE: When we implement the `END-OF-PROGRAM-MODULE`, 12 will change to 21.
+
+### File Descriptions
 **PotatoReader.exe** is a version of the "driver" program file as a combination of PotatoReader.cpp + Potato.h. It's a single-pass compiler (language translator) that reads source code line-by-line from a source file and processes a .list file. 
 
 **PotatoScanner.exe** is a starter version of the "lexical analysis" program file as a combination of PotatoScanner.cpp + Potato.h. It's built on the PotatoReader.cpp as a basis and also processes a .list file. The purpose is for it to:
