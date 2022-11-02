@@ -34,7 +34,7 @@ The `ParsePRINTStatment()` parsing logic in the `switch`-statement `default:` ca
 
 Every valid POTATO `<expression>` has a data type and a result. Both of which, data type and result are "left" at the top of the run-time stack after evaluation of the <expression> is complete.
 
-It’s clear what a `<literal>` actually is when we think of an `<expression>` is composed of one or more operands and operators. It’s the value of a `<literal>` that is `<literal>`-ly specified by the characters that “spell” the `<literal>` value. You should be able to give the lexeme of any two `<literal>` values, each with a different DATATYPE, one INTEGERTYPE and one BOOLEANTYPE.
+It’s clear what a `<literal>` actually is when we think of an `<expression>` is composed of one or more operands and operators. It’s the value of a `<literal>` that is `<literal>`-ly specified by the characters that “spell” the `<literal>` value. You should be able to give the lexeme of any two `<literal>` values, each with a different `DATATYPE`, one `INTEGERTYPE` and one `BOOLEANTYPE`.
 
 ### Deeper Look Potato.h
 Potato.h is divided into two classes: LISTER class & READER class.
