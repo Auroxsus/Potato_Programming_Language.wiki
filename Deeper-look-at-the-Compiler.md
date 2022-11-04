@@ -8,8 +8,8 @@ This is where we incorporate the semantic analysis and code generation design id
 CHANGES MADE:
 
 (Added: Oct 15th, 2022) ------------- Version 1
-* The other marcos "inherited" from foundational source files are commented-out and added the definition of the macro _TRACECOMPILER_ `#define TRACECOMPILER`
-* The global definition of code for code generation
+* The other marcos "inherited" from foundational source files are commented-out and added the definition of the macro _TRACECOMPILER_ `#define TRACECOMPILER`;
+* The global definition of code for code generation;
 * Added the following code segment to function _main()_ `code.EmitBeginningCode(sourceFileName);`
 * Added the following code segment to function _main()_ `code.EmitEndingCode();`
 
