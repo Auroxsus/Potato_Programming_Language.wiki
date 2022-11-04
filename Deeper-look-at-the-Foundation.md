@@ -70,3 +70,6 @@ upper-bound of the length of the strings used to initialize each `description[]`
 **Potato3.p, Potato4.p, Potato5.p** are a series of source files that we can "compile" to test-and-debug our "parser" program. It was designed to test the logic the parser uses to recognize **grammatically-correct** POTATO programs.
 
 **Potato3.list, Potato4.list, Potato5.list** are the current output of our "parser". 
+
+
+**NOTE: This format of sample programs and files descriptions is to continue on as the compiler grows and previous versions are archived for reference.**
