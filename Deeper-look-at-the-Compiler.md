@@ -7,13 +7,14 @@ This is where we incorporate the semantic analysis and code generation design id
 
 CHANGES MADE:
 
-(Added: Oct 15, 2022)
+(Added: Oct 15, 2022) ------------- Version 2
 * The other marcos "inherited" from foundational source files are commented-out and added the definition of the macro _TRACECOMPILER_ `#define TRACECOMPILER`
 * The global definition of code for code generation
 * Added the following code segment to function _main()_ `code.EmitBeginningCode(sourceFileName);`
 * Added the following code segment to function _main()_ `code.EmitEndingCode();`
 
-(Added: Nov 1st, 2022)
+(Added: Nov 4th, 2022) ------------- Version 3
+* Added `#define TRACEINDENTIFIERTABLE`
 * Specified unnamed **literal constants** with data types **integer**, **boolean**, and **string** (strings are usually used to label output)
 * Express computation using expression syntax that makes use of an "interesting" collection of **unary** and **binary** operators for operands with data types integer and boolean
 * Defined the main program module
