@@ -24,6 +24,7 @@ CHANGES PLANNED:
 * Run-time error handling
 * Mixed-mode arithmetic expressions
 * Assign variables the direct type instead of as a variable or alternatively keep it a var and have the compiler assume the type like in python
+* Create function ParsePostfix to increment x++ as well as ++x
 
 ### Deeper Look PotatoCompiler.cpp
 
