@@ -64,6 +64,12 @@ VERSION 3 UPDATE:
 
 The `ParsePROGRAMDefinition()` call to `ExitNestedStaticScope()` have during the version 3 of the compiler has the effect of------------??
 
+Notice the call to `ParseVariable()` which, in the simplified version 3 syntax for `<variable>`, merely requires recognizing an `<identifier>` (the name of the variable). `ParseVariable()` is called from a number of syntax “locations”. The `ParseVariable()` formal parameter `tokens[]` is an IO parameter, `asLValue` is an IN parameter, and `datatype` is an IN parameter.
+
+A POTATO named constant cannot be used as an l-value.
+
+All `<variable>`s on the left-hand-side of the EQ (lexeme "=") token must have the same data type, otherwise static semantic error occurs. The datatype of left-hand-side `<variable>`s and the data type of the `<expression>` on the right-hand-side of the `EQ` token must be the same data type, otherwise a static semantic error occurs.
+
 ### Deeper Look Potato.h
 Potato.h is divided into two classes: LISTER class & READER class.
 
