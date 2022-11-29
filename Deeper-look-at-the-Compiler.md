@@ -115,3 +115,15 @@ From end of the table toward the beginning of the `identifierTable[]` array does
 VERSION 3 UPDATE:
 
 The `IDENTIFIERTABLE` class functionality is straightforward and only a little inefficient. POTATO is statically-scoped; only supporting 3 `IDENTIFIERSCOPE`s at the moment and around 5 `IDENTIFIERRECOD' data members `scope` can take during the compile of version 3.
+
+VERSION 4 UPDATE:
+
+In addition to the reserved words and some sets of paired parentheses, an `<IFStatement>` is an assortment of `<expression>`s and **nested** `<statement>`s. The parsing function `ParseIFStatement()` must contain references to the parsing functions `ParseExpression()` and `ParseStatement()` which means that the function `ParseIFStatement()` 
+is indirectly recursive.
+> Most basic examples of recursion demonstrate **direct recursion**, in which a function calls itself. **Indirect recursion** occurs when a function is called not by itself but by another function that it called (either directly or indirectly)
+
+This is also applicable to the do/while-statements. In addition to the reserved words and the one set of paired parentheses, a `<DOWHILEStatement>` is merely one `<expression>` and two sets of nested `<statement>`s. The parsing function `ParseDOWHILEStatement()` will necessarily contain references to the parsing functions `ParseExpression()` and `ParseStatement()` which means that the function `ParseDOWHILEStatement()` is indirectly recursive. These facts imply that DO/WHILE-statements can legally be statically-nested inside DO/WHILE-statements as deeply as problem logic requires.
+
+When both sets of nested `<statement>`s are empty and the `<expression>` evaluation result is the Boolean value `TRUE`, the DO/WHILE-statement results in an infinite loop. It is not a static semantic error when both sets of nested statements are empty, but it is probably a logic error.
+
+
