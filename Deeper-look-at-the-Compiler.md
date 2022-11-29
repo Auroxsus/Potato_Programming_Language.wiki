@@ -14,18 +14,21 @@ CHANGES MADE:
 * Added the following code segment to function _main()_ `code.EmitEndingCode();`
 
 (Added: Nov 1st, 2022) ------------- Version 2
-* Specified unnamed **literal constants** with data types **integer**, **boolean**, and **string** (strings are usually used to label output);
-* Express computation using expression syntax that makes use of an "interesting" collection of **unary** and **binary** operators for operands with data types integer and boolean;
+* Specified unnamed **literal constants** with data types **Integer**, **Boolean**, and **String** (strings are usually used to label output);
+* Express computation using expression syntax that makes use of an "interesting" collection of **unary** and **binary** operators for operands with data types Integer and Boolean;
 * Defined the main program module;
-* Specify an **output**-statment used for console formatted-text output and output of integer and boolean `<expression>` results;
+* Specify an **output**-statement used for console formatted-text output and output of Integer and Boolean `<expression>` results;
 * include comments;
 
 (Added: Nov 4th, 2022) ------------- Version 3
 * Added `#define TRACEINDENTIFIERTABLE` macro definition;
 * Name program variables and modules with identifiers;
-* Define scalar variables for data types integer and boolean;
+* Define scalar variables for data types Integer and Boolean;
 * Specify an assignment statement;
 * Specify an input-statement used for console text input;
+
+(Added: Nov 28th, 2022) ------------- Version 4
+* Specify several “classic” structured flow-of-control statements, including, (1) an if-statement;  (2) a bounded-loop-statement ; and (3) an unbounded pretest- and/or posttest-loop-statement;
 
 CHANGES PLANNED:
 * Run-time error handling
@@ -69,6 +72,26 @@ Notice the call to `ParseVariable()` which, in the simplified version 3 syntax f
 A POTATO named constant cannot be used as an l-value.
 
 All `<variable>`s on the left-hand-side of the EQ (lexeme "=") token must have the same data type, otherwise static semantic error occurs. The datatype of left-hand-side `<variable>`s and the data type of the `<expression>` on the right-hand-side of the `EQ` token must be the same data type, otherwise a static semantic error occurs.
+
+VERSION 4 UPDATE:
+
+Notice that 
+1. An `<IFStatement>` has been added;
+2. An unbounded-loop-statement `<DOWHILEStatement>` has been added. 
+
+Adding these syntactically-and-semantically complicated POTATO statements requires 
+1. Adding a few new reserved words (namely, `IF`, `THEN`, `ELIF`, `ELSE`, `DO`, and `WHILE`);
+2. Adding two new parsing functions `ParseIFStatement()` and `ParseDOWHILEStatement();`
+3. Making minor changes to the parsing function `ParseStatement()`. 
+
+Aside from these three parsing functions—one updated and two added—and the new reserved-word tokens that must be scanned, there are no other code changes besides the `<DO2WHILEStatement>`
+
+This is **ONLY** for the 4th version support. The `<DO2WHILEStatement>` as a post-test alternative to the “standard” POTATO mid-test unbounded loop statement `<DOWHILEStatement>`. The DO2/WHILE-statement mimics the `C`/`C++`/`Java` do/while-statements, so the semantics should be easy 
+to understand from the syntax described in the BNF Document. You can test the Version 4 **ONLY** DO2/WHILE-statement with `ExtraPotato.p`.
+
+The `<WHILEStatement>` as a pre-test alternative to the “standard” POTATO mid-test unbounded loop statement `<DOWHILEStatement>`. The WHILE-statement mimics the `C`/`C++`/`Java` while-statement, so the semantics should be easy to understand from the syntax described in the BNF Document. You can test the Version 4 **ONLY** WHILE-statement with `ExtraPotato1.p`.
+
+If we compare the cose-generation "plan" for the "standard" POTATO mid-test unbounded loop statement `<DOWHILEStatement>` with the “plan” for the `<DO2WHILEStatement>` alternative and the “plan” for the `<WHILEStatement>` alternative. They are not very different.
 
 ### Deeper Look Potato.h
 Potato.h is divided into two classes: LISTER class & READER class.
