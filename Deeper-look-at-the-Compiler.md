@@ -126,4 +126,6 @@ This is also applicable to the do/while-statements. In addition to the reserved 
 
 When both sets of nested `<statement>`s are empty and the `<expression>` evaluation result is the Boolean value `TRUE`, the DO/WHILE-statement results in an infinite loop. It is not a static semantic error when both sets of nested statements are empty, but it is probably a logic error.
 
+It is good to note that all versions of our compiler do the necessary data type checking of constants and variables be known at compile-time. As a result the data type of `<expression>`s can be determined statically.
+
 
