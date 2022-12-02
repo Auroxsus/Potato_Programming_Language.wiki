@@ -28,13 +28,19 @@ CHANGES MADE:
 * Specify an input-statement used for console text input;
 
 (Added: Nov 28th, 2022) ------------- Version 4
-* Specify several “classic” structured flow-of-control statements, including, (1) an if-statement;  (2) a bounded-loop-statement ; and (3) an unbounded pretest- and/or posttest-loop-statement;
+* Specify two “classic” structured flow-of-control statements, such as (1) an if-statement; (2) an unbounded pretest- and/or posttest-loop-statement;
+
+(Added: Dec 1st, 2022) ------------- Version 5
+* Specify a “classic” structured flow-of-control bounded-loop-statements
+* Specify assertions
 
 CHANGES PLANNED:
 * Run-time error handling
 * Mixed-mode arithmetic expressions
 * Assign variables the direct type instead of as a variable or alternatively keep it a var and have the compiler assume the type like in python
-* Create function ParsePostfix to increment x++ as well as ++x (prefix)
+* Create function `ParsePostfix` to increment `x++` as well as `++x` (prefix)
+* Make conditional statement of for-loop optional
+* No need for `PERIOD` identifier at end of for-loop incrementation
 * etc...
 
 ### Deeper Look PotatoCompiler.cpp
