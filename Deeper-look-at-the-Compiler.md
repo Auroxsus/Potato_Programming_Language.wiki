@@ -29,14 +29,23 @@ CHANGES MADE:
 
 (Added: Nov 28th, 2022) ------------- Version 4
 * Specify two “classic” structured flow-of-control statements, such as (1) an if-statement; (2) an unbounded pretest- and/or posttest-loop-statement;
+* Addition of reserved words: `IF`, `ELIF`, `ELSE`, `DO`, `WHILE`
+* Addition of two parse functions `ParseIFStatement()` and `ParseDOWHILEStatement`
+* Minor changed to the parsing function `ParseStatement()`
 
 (Added: Dec 1st, 2022) ------------- Version 5
 * Specify a “classic” structured flow-of-control bounded-loop-statements
 * Specify assertions
+* Addition of reserved words: `FOR`, `TO`, `BY`
+* Addition of the punctuation terminal symbols `{` and `}`
+* Addition of two parse functions `ParseAssertion()` and `ParseFORStatement`
+* Minor changed to the parsing function `ParseStatement()`
+
 
 CHANGES PLANNED:
 * Run-time error handling
 * Mixed-mode arithmetic expressions
+* A multi-assignment statement like switch statement (chapter 7)
 * Assign variables the direct type instead of as a variable or alternatively keep it a var and have the compiler assume the type like in python
 * Create function `ParsePostfix` to increment `x++` as well as `++x` (prefix)
 * Make conditional statement of for-loop optional
@@ -98,6 +107,16 @@ to understand from the syntax described in the BNF Document. You can test the Ve
 The `<WHILEStatement>` as a pre-test alternative to the “standard” POTATO mid-test unbounded loop statement `<DOWHILEStatement>`. The WHILE-statement mimics the `C`/`C++`/`Java` while-statement, so the semantics should be easy to understand from the syntax described in the BNF Document. You can test the Version 4 **ONLY** WHILE-statement with `ExtraPotato1.p`.
 
 If we compare the cose-generation "plan" for the "standard" POTATO mid-test unbounded loop statement `<DOWHILEStatement>` with the “plan” for the `<DO2WHILEStatement>` alternative and the “plan” for the `<WHILEStatement>` alternative. They are not very different.
+
+VERSION 5 UPDATE:
+A `PERIOD` is "hidden" at end of each `<assignment statement>`. A way to make this `<for statement>` syntax "prettier" is to not require a `PERIOD` at the end of each `<assignment statement>`, but require the separator `COMMA` on either side of the `<expression>`. This would require changing `ParseAssignmentStatement()` by adding the formal parameter `bool requirePERIOD = true` and use additional logic to optionally recognize the period, but only when `requirePERIOD` is true.
+
+This is **ONLY** for the 5th version support. The `<for2 statement>` is an _ugly_ alternative to the `<for statement>` inspired by the Ruby programming language.
+
+The `<choose statement>` is an interesting compliment to the `<if statement>`. It is semantically more "muscular" then the standard `C`/`C++`/`Java` switch-statement. The possibility this will be brought back in future development is high. In the syntax, `<expression>`s must be Boolean where: 
+1. mode `ONE`: (default) means execute `<statement>`s for exactly `ONE <expression> WHEN` true
+2. mode `ALL`: execute `<statement>`s for `ALL <expression>s WHEN` true, 
+3. `ELSE` means execute `<statement>`s when no `<expression>`s are true
 
 ### Deeper Look Potato.h
 Potato.h is divided into two classes: LISTER class & READER class.
