@@ -44,6 +44,7 @@ CHANGES MADE:
 
 CHANGES PLANNED:
 * Run-time error handling
+> NOTE: Potato program is built from the top-down making backtracking a very tedious process. Maybe recursive decent? Stop-Tokens might be implemented for Statement Level Backtracking. However, if I develop it and want a deeper error analysis even within statements, the parser needs to change from a top-down approach to a bottom-up and be table driven. A bottom-up parser does become overly complicated.
 * Mixed-mode arithmetic expressions
 * A multi-assignment statement like switch statement (chapter 7)
 * Assign variables the direct type instead of as a variable or alternatively keep it a var and have the compiler assume the type like in python
