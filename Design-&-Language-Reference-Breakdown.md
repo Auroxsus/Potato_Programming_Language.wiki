@@ -1,12 +1,11 @@
-## Symbols
+### Symbols
 The various elements such as data types, variables, identifiers, and their declarations that play a role in the structure and semantics 
 | Non-Terminal | Definition | Explanation | Symbol Example | Keyword Example |
 |---|---|---|---|---|
-| `<data_type>` | "spud", "tater", "chip", "sack" <data_type> | Represents data types | | `spud`, `tater`, `chip`, `sack spud`, `sack sack spud`|
-| `<variable>` | Stored value | A named storage location that holds a value or data | | |
+| `<data_type>` | "spud", "tater", "chip", "sack" | Represents data types | | `spud`, `tater`, `chip`, `sack spud`, `sack sack spud`|
+| `<variable>` | | A named storage location that holds a value or data | | |
 | `<identifier>` | | A name used to uniquely identify a user-defined item | | |
 | `<variable_declaration>` | | Specifying the type and name of a variable, can also assign a value | | `spud intVal = 4`, `tater bin`, `tater bin = true`, `chip str`, `chip str = "this is a string"`, `sack spud arr[]`, `sack spud arr[4] = {0,1,2,3}` |
-| `<size>` | Placeholder | Specifying the quantity or length of something | | |
 
 ```
 <data_type>              ::= "spud"    // Integer
@@ -14,11 +13,15 @@ The various elements such as data types, variables, identifiers, and their decla
                            | "chipper" // String
                            | "sack" <data_type> // Array of a specific data type
 <variable>               ::= <identifier>
-<identifier>             ::= <letter> {<letter> | <digit> | "_"}*
+<identifier>             ::= <characters> { <characters> | <digits> | "_" }*
+<digits>                 ::= <digit> { <digit> }*
+<digit>                  ::= "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" 
+<characters>             ::= <upper-case-character> | <lower-case-character> { <upper-case-character> | <lower-case-character> }*
+<upper-case-character>   ::= "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I" | "J" | "K" | "L" | "M" | "N" | "O" | "P" | "Q" | "R" | "S" | "T" | "U" | "V" | "W" | "X" | "Y" | "Z"
+<lower-case-character>   ::= "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j" | "k" | "l" | "m" | "n" | "o" | "p" | "q" | "r" | "s" | "t" | "u" | "v" | "w" | "x" | "y" | "z"
 <variable_declaration>   ::= <data_type> <variable> 
                            | <data_type> <variable> "=" <term>
-                           | "sack" <data_type> <variable> "[" <size> "]"
-<size>                   ::= <variable> | <digit>
+                           | "sack" <data_type> <variable> "[" [ <variable> | <digit> ] "]"
 ```
 ---
 ## Literals
@@ -30,25 +33,25 @@ The various elements such as data types, variables, identifiers, and their decla
 | `<boolean_literal>` | | Represents boolean values. | `tater flag = true` | `tater flag plant true`|
 | `<string_literal>` | | Represents strings enclosed in quotes. |`chip greeting = "Hello, world!"` | `chip greeting plant "Hello, world!"`|
 ```
-<literal>        ::= <integer_literal>
-                   | <boolean_literal>
-                   | <string_literal>
-<integer_literal> ::= <digit> { <digit> }*
-<floating_point_literal> ::= <digit> { <digit> }* "." <digit> { <digit> }*
-<boolean_literal> ::= "true" | "false"
-<string_literal> ::= "\"" { <character> }* "\""
+<literal>                ::= <integer_literal>
+                           | <boolean_literal>
+                           | <string_literal>
+<integer_literal>        ::= <digits>
+<floating_point_literal> ::= <digits> "." <digits>
+<boolean_literal>        ::= "true" | "false"
+<string_literal>         ::= """ { <characters> }* """
 ```
 ---
 ## Expression
 Any valid expression including arithmetic, logical, comparison, or assignment expressions.
 | Non-Terminal | Definition | Explanation | Symbol Example | Keyword Example |
 |---|---|---|---|---|
-| `<arithmetic_expression>` |   | Performs mathematical operations on numbers.  |  |  |
-| `<logical_expression>` |   | Evaluates boolean values and uses logical operators  |  |  |
-| `<relational_expression>` |   | Compares two values and returns a boolean result based on relational operators   |  |  |
-| `<term>` | | Represents a basic unit of an arithmetic expression, such as a number, variable, or more complex expression.|`5`, `x`, `(a+b)` | |
-| `<primary>` | |Refers to the simplest, indivisible components of expressions. | `3`, `x`, `sqrt(16)`, `(3 + x)`| |
-| `<factor>` | Extends the concept of primary by including the application of unary operators| |`3`, `x`, `sqrt(16)`, `(3 + x)`, ` - (3 + x)` | |
+| `<arithmetic_expression>` |   | Performs mathematical operations on numbers |  |  |
+| `<logical_expression>` |   | Evaluates boolean values and uses logical operators |  |  |
+| `<relational_expression>` |   | Compares two values and returns a boolean result based on relational operators |  |  |
+| `<term>` | | Represents a basic unit of an arithmetic expression, such as a number, variable, or more complex expression |`5`, `x`, `(a+b)` | |
+| `<primary>` | | Refers to the simplest, indivisible components of expressions | `3`, `x`, `sqrt(16)`, `(3 + x)`| |
+| `<factor>` | | Extends the concept of primary by including the application of unary operators |`3`, `x`, `sqrt(16)`, `(3 + x)`, ` - (3 + x)` | |
 ```
 <expression>     ::= <arithmetic_expression> 
                    | <logical_expression>
@@ -60,7 +63,7 @@ Any valid expression including arithmetic, logical, comparison, or assignment ex
                    | <function_call>
 <factor>         ::= <primary>
                    | <unary_operator> <factor>
-<unary_operator> ::= "-" | "abs"
+<unary_operator> ::= "-" | "abs" | "sqrt"
 ```
 ---
 ### Arithmetic Operations
@@ -86,9 +89,9 @@ Any valid expression including arithmetic, logical, comparison, or assignment ex
 ### Logical Operations
 | Non-Terminal | Definition | Explanation | Symbol Syntax | Keyword Syntax |
 |---|---|---|---|---|
-| `<and_operator>` | "&&" or "prep" | Evaluates to true if both A and B are true. If either A or B is false, the result is false. | `x == 10 && y == 20` |`x planted 10 prep y planted 20` |
+| `<and_operator>` | "&&" or "prep" | Evaluates to true if both A and B are true. If either A or B is false, the result is false | `x == 10 && y == 20` |`x planted 10 prep y planted 20` |
 | `<or_operator>`  | "\\" or "mix" |  Evaluates to true if either A or B is true. If both are false, the result is false | `x == 10 \\ x == 20` | `x planted 10 mix x planted 20` |
-| `<not_operator>` | "!" or "raw" | Inverts the boolean value| `!x` | `raw x` |
+| `<not_operator>` | "!" or "raw" | Inverts the boolean value | `!x` | `raw x` |
 ```
 <logical_expression> ::= <relational_expression> { <logical_operator> <relational_expression> }**
 <logical_operator>   ::= <and_operator>
@@ -113,7 +116,7 @@ Any valid expression including arithmetic, logical, comparison, or assignment ex
 | `<division_assignment_operator>` | "/=" or "sliced" | Division and assignment | `x /= 1` | `x sliced 1` |
 
 ```
-<assignment_expression>              ::= <variable> <assignment_operator> { <variable> | <digit> }
+<assignment_expression>              ::= <variable> <assignment_operator> { <variable> | <digit> | <expression> }
 <assignment_operator>                ::= "=" | "plant"
                                        | <addition-assignment-operator>
                                        | <subtraction-assignment-operator>
@@ -135,7 +138,7 @@ Any valid expression including arithmetic, logical, comparison, or assignment ex
 | `<less_than_or_equal_to_operator>` | "<=" or "notBiggerSpud" | Checks if A less than or equal to B. | `x <= 10` | `x notBiggerSpud 10` |
 | `<greater_than_or_equal_to_operator>` | ">=" or "notSmallerSpud" | Checks if A greater than or equal to B. | `x >= 10` |  `x notSmallerSpud 10` |
 ```
-<relational_expression>            ::= <primary> <relational_operator> <primary>
+<relational_expression>              ::= <primary> <relational_operator> <primary>
 <relational_operator>                ::= <equal_to_operator>
                                        | <not_equal_to_operator>
                                        | <less_than_operator>
@@ -218,13 +221,19 @@ season ( spud x = 10 ; x >= 0 ; x = x - 1) {
 ```
 spud x = 10
 fryAsLongAs ( x >= 0) {
-
       bite " Potato #" x
+      x = x - 1
 }
 ```
 
 #### Do While Loop
-```Code Sample```
+```
+spud x = 10
+do {
+      bite " Potato #" x
+      x = x - 1
+} fryAsLongAs ( x >= 0) 
+```
 
 ### Jump Statements
 | Non-Terminal | Definition | Explanation | Symbol Syntax | Keyword Syntax |
@@ -234,247 +243,67 @@ fryAsLongAs ( x >= 0) {
 <return-statement> ::= ":<=" [ <expression> ] | "serve" [ <expression> ]
 ```
 
+### Input Output Statements
+| Non-Terminal | Definition | Explanation | Symbol Syntax | Keyword Syntax |
+|---|---|---|---|---|
+| `<input_statement>` | "unearth" | | | `unearth x`|
+| `<output_statement>` | "bite" | | | `bite "%s is starchy", str`, `bite x " is starchy"` |
+| `reference`  | "%" | format specifier | `%s`, `%i`, `%f`|  |
+
+```
+<input_statement>     ::= "unearth" <variable> 
+<output_statement>    ::= "bite"  """ { <characters> | <digits> | <reference> }*  """ [ { "," <variable> }* ]
+                        | "bite"  "'" { <characters> | <digits> }*  "'" [ { <variable> "'" { <characters> | <digits> }*  "'" }* ]
+<reference>           ::= "%" <shorthand_data_type>
+<shorthand_data_type> ::= "i" | "s" | "f" | "c" | "b" | "a"
 ```
 
-## Input/Output Statements
-* Unearth (User Input)
-  * `unearth potato`
-* Bite (Print Output)
-  *`bite("Hello, world!")`
+### Program Structure
+| Non-Terminal | Definition | Explanation | Symbol Syntax | Keyword Syntax |
+|---|---|---|---|---|
+| `<function>` | "crisp" | Defines a function with optional return type, name, parameters, and body. | |[Code Sample](#function) |
+| `<function_call>` | | Represents a call to a function with optional arguments. | | |
+| `<parameter>` | | Defines a list of parameters for a function. | | |
+| `<comment>` | "||" or "|[" and "]|" | Represents a comment in the code. | `||`, `|[`, `]|`  | |
+
 ```
-chip potato plant "world!"
-bite("Hello, %s", ^potato)
+<function> ::= crisp [ <data_type> ] <variable> "(" <parameter> ") {" 
+                       { <statement> }*
+                     "}"
+<fuction_call> ::= <variable> "(" [ <parameter> ] ")"
+<parameter> ::= <variable_declaration> [ {"," <variable_declaration> } ] 
+<comment>   ::= <single_line_comment> | <multi_line_comment>
+<single_line_comment> ::= "||"
+<multi_line_comment>  ::= "|[" { <characters> | <digits> }* "]|"
+<statement>           ::= <print_statement> 
+                        | <input_statement> 
+                        | <assignment_statement> 
+                        | <if_statement> 
+                        | <loop_statement>
+                        | <return_statement>
+<error_handling>      ::= "burnt" "(" <expression> ")" | "catchFire" "(" <expression> ")" { <statement> }*
+
+
+```
+#### Function
+```
+crisp spud mashPotato (spud x, spud y) {
+    serve x mash y
+}
+
+crisp mainCrisp () {
+    spud x, y
+    bite 'Give me two numbers, and press enter after each input: '
+    unearth x
+    unearth y
+
+    spud z = mashPotato (x,y)
+    bite "%s was the sum", z
+}
 ```
 
-1. **Program Structure:**
-     ```plaintext
-     potato
-        { <statement> }*
-     cookedpotato
-     ```
-
-2. **Data Definitions:**
-     ```plaintext
-     <variable definition> | <constant definitions>
-     ```
-
-3. **Procedure Definition:**
-     ```plaintext
-     roast <identifier> [ ( <formalParameter> { , <formalParameter> }* ) ]
-        { <dataDefinitions> }*
-        { <statement> }*
-     cookedpotato
-     ```
-
-4. **Formal Parameter:**
-     ```plaintext
-     [ (( IN | OUT | IO | REF )) ] <datatype> <identifier>
-     ```
-
-5. **Statements:**
-     ```plaintext
-     { <assertion> }*
-     ( 
-        <print statement>
-      | <input statement>
-      | <assignment statement>
-      | <if statement>
-      | <fryUntil statement>
-      | <season statement>
-      | <call statement>
-      | <return statement>
-     )
-     { <assertion> }*
-     ```
-
-6. **Assertions:**
-     ```plaintext
-     { <expression> }
-     ```
-
-7. **Print Statement:**
-     ```plaintext
-     serve (( <chipper> | <expression> | \n | \t )) .
-     { , {( <chipper> | <expression> | \n | \t )) }* 
-     ```
-
-8. **Input Statement:**
-     ```plaintext
-     pluck <chipper> <variable> .
-     ```
-
-9. **Assignment Statement:**
-     ```plaintext
-     <variable> { , <variable> }* = <expression> .
-     ```
-
-10. **If Statement:**
-      ```plaintext
-      bake ( <expression> ) 
-         { <statement> }*
-      { elif ( <expression> ) 
-         { <statement> }* }
-      [ else
-         { <statement> }* ]
-      cookedpotato
-      ```
-
-11. **FryUntil Statement:**
-      ```plaintext
-      fryUntil ( <expression> )
-         { <statement> }*
-      cookedpotato
-      ```
-
-12. **Season Statement:**
-      ```plaintext
-      season (<assignment statement> <expression> <assignment statement> )
-         { <statement> }* 
-      cookedpotato
-      ```
-
-13. **Call Statement:**
-      ```plaintext
-      call <identifier> [ ( (( <expression> | <variable> )) 
-                           { , (( <expression> | <variable> )) }* ) ] .
-      ```
-
-14. **Return Statement:**
-      ```plaintext
-      return .
-      ```
-
-15. **Expression Syntax:**
-    - **Expression:** 
-      ```plaintext
-      <conjunction> { (( OR | NOR | XOR )) <conjunction> } .
-      ```
-    - **Conjunction:** 
-      ```plaintext
-      <negation> { (( AND | NAND )) <negation> }* .
-      ```
-    - **Negation:** 
-      ```plaintext
-      [ NOT ] <comparison>
-      ```
-    - **Comparison:** 
-      ```plaintext
-      <comparator> [ (( < | <= | == | > | >= | (( <> | != )) )) <comparator> ]
-      ```
-    - **Comparator:** 
-      ```plaintext
-      <term> { (( mash | peel )) <term> }*
-      ```
-    - **Term:** 
-      ```plaintext
-      <factor> { (( fry | slice )) <factor> }*
-      ```
-    - **Factor:** 
-      ```plaintext
-      [ (( ABS | + | - )) ] <secondary>
-      ```
-    - **Secondary:** 
-      ```plaintext
-      <prefix> [ (( ^ | ** )) <prefix> ]
-      ```
-    - **Prefix:** 
-      ```plaintext
-      <primary> | (( ++ | -- )) <variable>
-      ```
-    - **Primary:** 
-      ```plaintext
-      <literal> <variable> ( <expression> )
-      ```
-
-16. **Variable and Identifier:**
-    - **Variable:** 
-      ```plaintext
-      <identifier>
-      ```
-    - **Identifier:** 
-      ```plaintext
-      <letter> { (( <letter> | <digit> | _ )) }*
-      ```
-
-17. **Literal:**
-      ```plaintext
-      <spud> | <tater> | <chipper>
-      ```
-    - **Integer (Spud):** 
-      ```plaintext
-      <digit> { <digit> }*
-      ```
-    - **Boolean (Tater):** 
-      ```plaintext
-      true | false
-      ```
-    - **String (Chipper):** 
-      ```plaintext
-      "{ <ASCIICharacter> }*" 
-      ```
-
-18. **Comment Syntax:**
-    - **Single-line Comment:** 
-      ```plaintext
-      // spud note:
-      ```
-    - **Multi-line Comment:** 
-      ```plaintext
-      /* tater note:
-         this is a longer comment */
-      ```
-
-19. **Version-Specific Syntax:**
-    - **POTATO Version 4:**
-      - **Do2 While Statement:**
-        ```plaintext
-        do2
-           { <statement> }*
-        while ( <expression> )
-        ```
-      - **While Statement:**
-        ```plaintext
-        bake ( <expression> )
-           { <statement> }*
-        cookedpotato
-        ```
-    - **POTATO Version 5:**
-      - **For2 Statement:**
-        ```plaintext
-        for2 <expression> to <expression> [ by <expression> ]
-           { <statement> }* 
-        cookedpotato
-        ```
-      - **Choose Statement:**
-        ```plaintext
-        choose [ (( ONE | ALL )) ]
-           { when <expression> : { <statement> }* }*
-           [ else { <statement> }* ]
-        cookedpotato
-        ```
-
-20. **Main Program:**
-    - **Main Program Definition:**
-      ```plaintext
-      mainCrisp() {
-          { <statement> }*
-      }
-      ```
-
-
-| Non-Terminal             | Definition                                                                                             | Explanation                                                   |
-|--------------------------|--------------------------------------------------------------------------------------------------------|---------------------------------------------------------------|
-| `<translation-unit>`      | `{ <external-declaration> }*`                                                                          | A sequence of one or more external declarations.              |
-| `<external-declaration>`  | `<function-definition> \| <declaration>`                                                              | Either a function definition or a declaration.                |
-| `<function-definition>`   | `{ <declaration-specifier> }* <declarator> { <declaration> }* <compound-statement>`                   | Defines a function with a return type, parameters, and body.  |
-| `<declaration-specifier>` | `<storage-class-specifier> \| <type-specifier> \| <type-qualifier>`                                   | Specifies storage class, type, or type qualifiers.            |
-| `<storage-class-specifier>` | `auto \| register \| static \| extern \| typedef`                                                   | Defines the storage class of a variable (e.g., static, extern).|
-| `<type-specifier>`        | `void \| char \| short \| int \| long \| float \| double \| signed \| unsigned \| <struct-or-union-specifier> \| <enum-specifier> \| <typedef-name>` | Specifies the data type of a variable.                        |
-| `<struct-or-union-specifier>` | `<struct-or-union> <identifier> { {<struct-declaration>}+ } \| <struct-or-union> { {<struct-declaration>}+ } \| <struct-or-union> <identifier>` | Defines a struct or union with its members.                   |
-| `<struct-or-union>`       | `struct \| union`                                                                                     | Specifies whether it’s a struct or a union.                   |
-
-
-
+### Empty Table
+Left here for further bnf language development
 | Non-Terminal | Definition | Explanation | Symbol Syntax | Keyword Syntax |
 |---|---|---|---|---|
 | | | | | |
