@@ -21,7 +21,26 @@ The various elements such as data types, variables, identifiers, and their decla
 <lower-case-character>   ::= "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j" | "k" | "l" | "m" | "n" | "o" | "p" | "q" | "r" | "s" | "t" | "u" | "v" | "w" | "x" | "y" | "z"
 <variable_declaration>   ::= <data_type> <variable> 
                            | <data_type> <variable> "=" <term>
-                           | "sack" <data_type> <variable> "[" [ <variable> | <digit> ] "]"
+                           | "sack" <data_type> <variable> "=" "[" { <expression> { "," <expression> }* }? "]"
+
+```
+---
+
+### Array Manipulation
+Left here for further bnf language development
+| Non-Terminal | Definition | Explanation | Symbol Syntax | Keyword Syntax |
+|---|---|---|---|---|
+| `<array_access>` | | Allows both reading and assigning values to specific indexes | | `numbers[5]` |
+| `<array_length>` | | A way to get the length of an array | | `numbers.length` |
+| `<array_append>` | | Appending to an array | | `numbers.plant(6)   // Add 6 to the array` |
+| `<array_remove>` | | Removing a specific index of an array| | `numbers.peel(2)  // Remove the element at index 2` |
+
+```
+<array_access>           ::= <variable> "[" <expression> "]"
+<array_length>           ::= <variable> "." "length"
+<array_append>           ::= <variable> "." "plant" "(" <expression> ")"
+<array_remove>           ::= <variable> "." "peel" "(" <expression> ")"
+
 ```
 ---
 ## Literals
@@ -138,7 +157,7 @@ Any valid expression including arithmetic, logical, comparison, or assignment ex
 | `<less_than_or_equal_to_operator>` | "<=" or "notBiggerSpud" | Checks if A less than or equal to B. | `x <= 10` | `x notBiggerSpud 10` |
 | `<greater_than_or_equal_to_operator>` | ">=" or "notSmallerSpud" | Checks if A greater than or equal to B. | `x >= 10` |  `x notSmallerSpud 10` |
 ```
-<relational_expression>              ::= <primary> <relational_operator> <primary>
+<relational_expression>              ::= <expression> <relational_operator> <expression>
 <relational_operator>                ::= <equal_to_operator>
                                        | <not_equal_to_operator>
                                        | <less_than_operator>
@@ -161,13 +180,10 @@ Any valid expression including arithmetic, logical, comparison, or assignment ex
 | `if_elif_statement>` | "bake" "else bake"| Executes the first <statement> if the first <expression> is true; otherwise, checks subsequent elif conditions. | | [Code Sample](#if-statement)|
 | `<if_else_statement>`| "bake" "else"| Executes <statement> if <expression> is true; otherwise, executes the else block. | | [Code Sample](#if-statement)|
 ```
-<if_statement>      ::= "bake (" <condition> ")" 
-                           "{" { <statement> }* "}"
-                      { "else bake (" <condition> ")" 
-                           "{" { <statement> }* "}" } *
-                      { "else
-                           "{" { <statement> }* "}" }
-                     | <condition> ? {<expression> | <function_call>} : {<expression> | <function_call>}
+<if_statement> ::= "bake (" <condition> ")" "{" { <statement> }* "}"
+                  { "else bake (" <condition> ")" "{" { <statement> }* "}" }*
+                  [ "else" "{" { <statement> }* "}" ]
+                  | <condition> ? {<expression> | <function_call>} : {<expression> | <function_call>}
 <condition>         ::= <relational_expression>
 ```
 
@@ -257,6 +273,9 @@ do {
 <reference>           ::= "%" <shorthand_data_type>
 <shorthand_data_type> ::= "i" | "s" | "f" | "c" | "b" | "a"
 ```
+The `bite` keyword is used for output, and there are two forms of output:
+* String-based output: Double quotes (`"`) surround a mixture of characters, digits, and references (`%` followed by a shorthand data type). It also supports variables via commas.
+* Character-based output: Single quotes (`'`) enclose characters or digits, allowing interpolation of variables between single quotes.
 
 ### Program Structure
 | Non-Terminal | Definition | Explanation | Symbol Syntax | Keyword Syntax |
@@ -271,7 +290,7 @@ do {
                        { <statement> }*
                      "}"
 <fuction_call> ::= <variable> "(" [ <parameter> ] ")"
-<parameter> ::= <variable_declaration> [ {"," <variable_declaration> } ] 
+<parameter> ::= [ <variable_declaration> { "," <variable_declaration> }* ]
 <comment>   ::= <single_line_comment> | <multi_line_comment>
 <single_line_comment> ::= "||"
 <multi_line_comment>  ::= "|[" { <characters> | <digits> }* "]|"
