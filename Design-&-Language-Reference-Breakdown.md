@@ -286,9 +286,15 @@ The `bite` keyword is used for output, and there are two forms of output:
 | `<comment>` | "||" or "|[" and "]|" | Represents a comment in the code. | `||`, `|[`, `]|`  | |
 
 ```
+<program>       ::= <program> ::= { <function_definition> }* <main_function> { <function> }*
+<main_function> ::= "[ <data_type> ] "mainCrisp" "(" <parameter> ")" "{" 
+                   { <statement> }*
+                   "}"
+
 <function> ::= crisp [ <data_type> ] <variable> "(" <parameter> ") {" 
                        { <statement> }*
                      "}"
+<function_definition>  ::= [ <data_type> ] <variable> "(" <parameter> ") 
 <fuction_call> ::= <variable> "(" [ <parameter> ] ")"
 <parameter> ::= [ <variable_declaration> { "," <variable_declaration> }* ]
 <comment>   ::= <single_line_comment> | <multi_line_comment>
