@@ -268,10 +268,16 @@ do {
 
 ```
 <input_statement>     ::= "unearth" <variable> 
-<output_statement>    ::= "bite"  """ { <characters> | <digits> | <reference> }*  """ [ { "," <variable> }* ]
-                        | "bite"  "'" { <characters> | <digits> }*  "'" [ { <variable> "'" { <characters> | <digits> }*  "'" }* ]
+<output_statement>    ::= "bite"  """ { <characters> | <digits> | <reference> | <escape_sequence> }*  """ [ { "," <variable> }* ]
+                        | "bite"  "'" { <characters> | <digits> | <escape_sequence> }*  "'" [ { <variable> "'" { <characters> | <digits> | <escape_sequence> }*  "'" }* ]
+                   | "bite"  <escape_sequence>
+
 <reference>           ::= "%" <shorthand_data_type>
 <shorthand_data_type> ::= "i" | "s" | "f" | "c" | "b" | "a"
+<escape_sequence>     ::= <newline> | "\t" | "\\"
+<newline> ::= "endl" | "\n"
+
+
 ```
 The `bite` keyword is used for output, and there are two forms of output:
 * String-based output: Double quotes (`"`) surround a mixture of characters, digits, and references (`%` followed by a shorthand data type). It also supports variables via commas.
