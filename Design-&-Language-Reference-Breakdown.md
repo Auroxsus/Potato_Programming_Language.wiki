@@ -82,7 +82,7 @@ Any valid expression including arithmetic, logical, comparison, or assignment ex
                    | <function_call>
 <factor>         ::= <primary>
                    | <unary_operator> <factor>
-<unary_operator> ::= "-" | "abs" | "sqrt"
+<unary_operator> ::= "+" | "-" | "abs" | "sqrt"
 ```
 ---
 ### Arithmetic Operations
@@ -111,17 +111,24 @@ Any valid expression including arithmetic, logical, comparison, or assignment ex
 | `<and_operator>` | "&&" or "prep" | Evaluates to true if both A and B are true. If either A or B is false, the result is false | `x == 10 && y == 20` |`x planted 10 prep y planted 20` |
 | `<or_operator>`  | "\\" or "mix" |  Evaluates to true if either A or B is true. If both are false, the result is false | `x == 10 \\ x == 20` | `x planted 10 mix x planted 20` |
 | `<not_operator>` | "!" or "raw" | Inverts the boolean value | `!x` | `raw x` |
+| `<nor_operator>` | "~\\" or "spudStop"    | Evaluates to true if both A and B are false; if either is true, the result is false. | `x == 0 ~\\ y == 0` | `x planted 0 spudStop y planted 0` |
+| `<xor_operator>` | "+\\" or "eitherSpud" | Evaluates to true if A and B are different (one true, one false); otherwise, the result is false. | `x > 10 +\\ y < 5` | `x biggerSpud 10 eitherSpud y smallerSpud 5` |
+| `<nand_operator>`| "~&" or "mashless"     | Evaluates to true if either A or B is false; if both are true, the result is false. | `x == 5 ~& y == 6` | `x planted 5 mashless y planted 6` |
 ```
 <logical_expression> ::= <relational_expression> { <logical_operator> <relational_expression> }**
 <logical_operator>   ::= <and_operator>
                        | <or_operator>
                        | <not_operator>
+                       | <nor_operator>
+                       | <xor_operator>
+                       | <nand_operator>
 <and_operator>       ::= "&&" | "prep"
 <or_operator>        ::= "\\" | "mix"
 <not_operator>       ::= "!"  | "raw"
+<nor_operator>       ::= "~\\" | "spudStop"
+<xor_operator>       ::= "+\\" | "eitherSpud"
+<nand_operator>      ::= "~&" | "mashless"
 ```
-* No separate operators for NAND or NOR
-* Not compatible with bitwise XOR operator
 ---
 ### Assignment Operations
 
@@ -130,7 +137,7 @@ Any valid expression including arithmetic, logical, comparison, or assignment ex
 | `<assignment_expression>` |   | Assigns a value to a variable. Simple assignments or assignments combined with arithmetic operations. |  |  |
 | `<assignment_operator>` | "=" or "plant" | Assigns a value to a variable | `x = 1` | `x plant 1` |
 | `<addition_assignment_operator>` | "+=" or "mashed" | Addition and assignment | `x += 1` | `x mashed 1` |
-| `<subtraction_assignment_operator>` | "-=" or "peel" | Subtraction and assignment | `x -= 1` | `x peeled 1` |
+| `<subtraction_assignment_operator>` | "-=" or "peeled" | Subtraction and assignment | `x -= 1` | `x peeled 1` |
 | `<multiplication_assignment_operator>` | "*-" or "fried" | Multiplication and assignment | `x * 1` | `x fried 1` |
 | `<division_assignment_operator>` | "/=" or "sliced" | Division and assignment | `x /= 1` | `x sliced 1` |
 
@@ -268,9 +275,10 @@ do {
 
 ```
 <input_statement>     ::= "unearth" <variable> 
-<output_statement>    ::= "bite"  """ { <characters> | <digits> | <reference> | <escape_sequence> }*  """ [ { "," <variable> }* ]
-                        | "bite"  "'" { <characters> | <digits> | <escape_sequence> }*  "'" [ { <variable> "'" { <characters> | <digits> | <escape_sequence> }*  "'" }* ]
-                   | "bite"  <escape_sequence>
+<output_statement>    ::= "bite" "\"" { <characters> | <digits> | <reference> | <escape_sequence> }* "\""
+                                [ { "," <characters> | <digits> | <reference> | <escape_sequence> }* ]
+                        | "bite" "'"  { <characters> | <digits> | <escape_sequence> }* "'" ) [ { "," <variable> }* ]
+                        | "bite"  <escape_sequence>
 
 <reference>           ::= "%" <shorthand_data_type>
 <shorthand_data_type> ::= "i" | "s" | "f" | "c" | "b" | "a"
@@ -294,11 +302,10 @@ The `bite` keyword is used for output, and there are two forms of output:
 ```
 <program>       ::= <program> ::= { <function_definition> }* <main_function> { <function> }*
 <main_function> ::= "[ <data_type> ] "mainCrisp" "(" <parameter> ")" "{" 
-                   { <statement> }*
-                   "}"
-
+                     { <statement> ";" }* 
+                     "}"
 <function> ::= crisp [ <data_type> ] <variable> "(" <parameter> ") {" 
-                       { <statement> }*
+                     { <statement> ";" }*
                      "}"
 <function_definition>  ::= [ <data_type> ] <variable> "(" <parameter> ") 
 <fuction_call> ::= <variable> "(" [ <parameter> ] ")"
@@ -312,6 +319,7 @@ The `bite` keyword is used for output, and there are two forms of output:
                         | <if_statement> 
                         | <loop_statement>
                         | <return_statement>
+
 <error_handling>      ::= "burnt" "(" <expression> ")" | "catchFire" "(" <expression> ")" { <statement> }*
 
 
